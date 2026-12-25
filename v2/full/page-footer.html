@@ -1,0 +1,28 @@
+<script>
+(function(){
+var SRC='https://cdn.jsdelivr.net/gh/LLC-FERC/ferc-3d@__COMMIT__/v2/full/evo-ns-0150.html', SIZE=7.7;
+function goal(n){try{ym(92527289,'reachGoal',n)}catch(e){}try{ym(113749548,'reachGoal',n)}catch(e){}try{gtag('event',n)}catch(e){}}
+var root=document.createElement('div');root.className='p3d';
+root.innerHTML='<header class="p3d-bar"><a class="p3d-logo" href="/" aria-label="FERC — на главную">FERC</a><span class="p3d-t">Интерактивная 3D-модель приточно-вытяжной установки EVO NS 0150</span><span class="p3d-sp"></span><a class="p3d-btn p3d-back" href="/">← <span>Вернуться на сайт</span></a><a class="p3d-btn p3d-cta" href="/contacts">Получить расчёт</a></header><main class="p3d-view"><div class="p3d-load" role="status"><b>FERC</b><div class="p3d-track"><div class="p3d-fill"></div></div><div class="p3d-msg">Загружаем подробную модель EVO NS 0150 · около '+String(SIZE).replace('.',',')+' МБ</div></div></main>';
+document.body.appendChild(root);
+var view=root.querySelector('.p3d-view'),fill=root.querySelector('.p3d-fill'),msg=root.querySelector('.p3d-msg');
+root.querySelector('.p3d-cta').addEventListener('click',function(){goal('3d_full_calc')});
+function fail(){msg.innerHTML='Не удалось загрузить модель. Обновите страницу или откройте её в современном Chrome, Edge или Safari. <a href="/">Вернуться на сайт</a>'}
+var gl;try{var c=document.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}
+if(!gl){msg.innerHTML='Для просмотра 3D-модели нужен браузер с поддержкой WebGL (Chrome, Edge, Safari). <a href="/">Вернуться на сайт</a>';return}
+goal('3d_full_open');
+fetch(SRC,{mode:'cors'}).then(function(r){
+ if(!r.ok)throw 0;
+ if(!r.body||!window.TextDecoder)return r.text();
+ var rd=r.body.getReader(),parts=[],got=0,total=7705625;
+ function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts).text();parts.push(x.value);got+=x.value.length;fill.style.width=Math.min(96,3+93*got/total)+'%';return pump()})}
+ return pump();
+}).then(function(html){
+ fill.style.width='100%';
+ var url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ var f=document.createElement('iframe');f.title='3D-модель FERC EVO NS 0150';f.allow='fullscreen';f.setAttribute('allowfullscreen','');
+ f.onload=function(){setTimeout(function(){view.classList.add('p3d-ok')},400)};
+ f.src=url;view.appendChild(f);
+}).catch(fail);
+})();
+</script>
