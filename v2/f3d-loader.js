@@ -58,7 +58,13 @@
       return a[0].startEvoHero({
         stage: stage, data: a[1], decals: BASE + 'decals.webp', decalMap: a[2], studio: 'pro', intro: true, canvasId: 'f3d-cv',
         quality: narrow() ? 'low' : 'high', reflect: !weak,
-        frame: function (w) { return narrow() ? { fx: .5, fy: .52, fill: .84, fillV: .8 } : { fx: w > 1300 ? .68 : .71, fy: .55, fill: w > 1300 ? .5 : .52, fillV: .6 }; },
+        frame: function (w) {
+          if (narrow()) return { fx: .5, fy: .52, fill: .84, fillV: .8 };
+          // модель встаёт справа от текста: левый край — на 40 px правее блока с заголовком
+          var copy = hero.querySelector('.f3d-copy'), cr = copy ? copy.getBoundingClientRect().right - stage.getBoundingClientRect().left : w * .42;
+          var left = cr + 40, fill = Math.min(.5, Math.max(.34, (w - 40 - left) / w));
+          return { fx: Math.min(.76, left / w + fill / 2), fy: .55, fill: fill, fillV: .6 };
+        },
         onReady: function () { root.classList.add('f3d-live'); root.classList.remove('f3d-loading'); },
         onIntroEnd: function () { root.classList.add('f3d-ready'); }
       });
