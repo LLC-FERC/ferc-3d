@@ -1,0 +1,57 @@
+<!-- FERC 3D-hero v2 (EVO NS 0150, студия Б): стили и включение. ?f3d=0 — отключить 3D-экран. Файлы: github.com/LLC-FERC/ferc-3d, папка v2 -->
+<script>(function(){var on=!/[?&]f3d=0/.test(location.search);if(!on)return;document.documentElement.classList.add('f3d-on');var m=matchMedia('(max-width: 991px)').matches,l=document.createElement('link');l.rel='preload';l.as='image';l.href='__BASE__'+(m?'poster-pro-m.webp':'poster-pro.webp');l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<style>
+.f3d-hero{display:none}
+html.f3d-on .f3d-hero{display:block}
+.f3d-hero{position:relative;height:100vh;min-height:660px;max-height:980px;margin-top:-68px;overflow:hidden;isolation:isolate;background:#111214;font-family:Manrope,sans-serif;color:#f4f4f2}
+.f3d-stage{position:absolute;inset:0;z-index:-1;touch-action:pan-y;background:#111214 url(__BASE__poster-pro.webp) 50% 50%/cover no-repeat}
+.f3d-stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
+html.f3d-live .f3d-stage canvas{opacity:1}
+#f3d-cv{cursor:grab}#f3d-cv:active{cursor:grabbing}
+.f3d-hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,rgba(17,18,20,.9) 0%,rgba(17,18,20,.7) 26%,rgba(17,18,20,0) 52%)}
+.f3d-copy{position:absolute;left:max(24px,calc((100% - 1124px)/2 + 10px));top:calc(50% - 30px);transform:translateY(-50%);width:min(520px,42vw);z-index:3}
+.f3d-h1{font-size:clamp(30px,min(3.4vw,6vh),52px);line-height:1.06;margin:0 0 18px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;color:#f4f4f2}
+.f3d-acc{color:#f2c21b}
+.f3d-lead{color:#a9abb0;font-size:clamp(14px,1.05vw,16px);line-height:1.5;margin:0 0 min(28px,3.2vh);max-width:46ch}
+.f3d-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.f3d-big,.f3d-ghost{font-weight:700;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-radius:14px;line-height:1.2;transition:filter .2s,border-color .2s,background .2s}
+.f3d-big{background:#f2c21b;color:#151515;padding:16px 26px;font-size:16px;box-shadow:0 10px 30px -10px rgba(242,194,27,.55)}
+.f3d-ghost{background:rgba(30,30,33,.6);color:#f4f4f2;border-color:rgba(255,255,255,.18);padding:16px 22px;font-size:15px;backdrop-filter:blur(8px)}
+.f3d-ghost:hover{border-color:rgba(255,255,255,.4)}
+.f3d-ghost[aria-pressed=true]{border-color:#f2c21b;color:#f2c21b;background:rgba(242,194,27,.08)}
+.f3d-big:hover{filter:brightness(1.06)}
+.f3d-hint{position:absolute;right:max(24px,calc((100% - 1124px)/2 + 10px));bottom:128px;font-size:12px;color:#6f737a;pointer-events:none;opacity:0;transition:opacity .6s;z-index:3}
+html.f3d-ready .f3d-hint{opacity:1}
+/* факты внизу первого экрана */
+.f3d-facts{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);width:min(1124px,calc(100% - 48px));display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(21,22,24,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+.f3d-fact{padding:16px 22px;border-left:1px solid rgba(255,255,255,.06)}.f3d-fact:first-child{border-left:0}
+.f3d-fact-v{display:block;font-weight:800;font-size:22px;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.f3d-fact-u{color:#f2c21b}
+.f3d-fact-t{display:block;font-size:13px;color:#8d9299;margin-top:2px}
+/* метки узлов на 3D */
+.f3d-hs{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+html.f3d-ready .f3d-hs{opacity:1}
+.f3d-dot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:22px;height:22px;border-radius:50%;background:rgba(18,18,20,.8);border:1.5px solid #f2c21b;display:grid;place-items:center;font:800 10px Manrope,sans-serif;color:#f2c21b;transition:opacity .25s;outline:none}
+.f3d-dot:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(242,194,27,.45);animation:f3dp 2.4s ease-out infinite}
+@keyframes f3dp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.f3d-dot.f3d-hid{opacity:0;pointer-events:none}
+.f3d-lab{position:absolute;left:18px;top:-8px;margin-top:var(--dy,0);white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-6px);transition:.25s;padding:8px 12px;border-radius:10px;background:rgba(20,21,24,.92);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(8px);text-align:left}
+.f3d-l .f3d-lab{left:auto;right:18px;text-align:right;transform:translateX(6px)}
+.f3d-lab b{display:block;font-size:13px;color:#fff;font-weight:700}.f3d-lab span{font-size:12px;font-weight:600;color:#9da2a9}
+.f3d-dot:hover,.f3d-dot:focus{z-index:2}
+.f3d-dot:hover .f3d-lab,.f3d-dot:focus .f3d-lab{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.f3d-dot:before{animation:none}}
+@media (max-height:780px) and (min-width:992px){.f3d-lead{font-size:15px}.f3d-fact{padding:12px 20px}.f3d-fact-v{font-size:19px}.f3d-hint{bottom:108px}}
+@media (max-width:991px){
+  .f3d-hero{height:auto;min-height:0;max-height:none;display:none;flex-direction:column;padding-top:110px;margin-top:-68px}
+  html.f3d-on .f3d-hero{display:flex}
+  .f3d-copy{order:2;position:relative;top:auto;left:auto;transform:none;margin:8px 20px 0;width:auto}
+  .f3d-stage{order:1;position:relative;inset:auto;height:62vw;min-height:240px;background-image:url(__BASE__poster-pro-m.webp);background-size:cover;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  .f3d-hero::after{display:none}
+  .f3d-big,.f3d-ghost{padding:13px 18px;font-size:15px}
+  .f3d-hint{display:none}
+  .f3d-facts{order:3;position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:26px 20px 24px;grid-template-columns:1fr 1fr}
+  .f3d-fact:nth-child(3){border-left:0}.f3d-fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.06)}
+  .f3d-fact{padding:12px 14px}.f3d-fact-v{font-size:16px}.f3d-fact-t{font-size:12px}
+}
+</style>
