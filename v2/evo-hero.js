@@ -182,6 +182,8 @@ export async function startEvoHero(opts) {
       const [u0, v0, w, h] = decalMap[p.k]; uv = new Float32Array(n * 2);
       for (let j = 0; j < n; j++) { uv[j * 2] = u0 + q[j * 3] / 65535 * w; uv[j * 2 + 1] = v0 + q[j * 3 + 1] / 65535 * h; }
     } else if (p.t === 'decal') continue;
+    // внутренний кронштейн ручки: в реальности закрыт ручкой; после упрощения сетки «просвечивал» светлыми бликами — не рисуем
+    if (p.k === 'PULL_INNER_BRACKET_KNOB_FORMED') continue;
     const m = mat(p.k === 'OBP45_PC' ? 'sightGlass' : p.k === 'OBP45_flange' ? 'sightRing'
       : /_PRO_(CAST|LID)$/.test(p.k) ? (p.k.endsWith('LID') ? 'aluLid' : 'aluCast')
       : /^(BLADE|LIP|KV_(END|TOP|SIDE|DRIVE|MID)|LINK|MX_(U|LOW|TOP))/.test(p.k) ? 'alu' : p.t);
